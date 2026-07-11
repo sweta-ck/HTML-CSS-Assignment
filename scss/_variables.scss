@@ -1,0 +1,39 @@
+
+// VARIABLES
+
+$color-header:        #1a3fc4;
+$color-header-light:  #3355d6;
+$color-primary:       #0e37bd;
+$color-accent:        #f4c430;   // yellow search button / logo border
+$color-badge-red:     #ee1c25;
+$color-green:         #16a34a;
+$color-bg:            #f2f2f2;
+$color-white:         #ffffff;
+$color-text:          #1a1a1a;
+$color-text-muted:    #5f6368;
+$color-border:        #e5e7eb;
+
+$font-family:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 12px;
+
+$max-width: 1280px;
+
+// Breakpoints map — used by the respond-to() mixin
+$breakpoints: (
+  mobile: 480px,
+  tablet: 768px,
+  laptop: 1024px,
+  desktop: 1280px
+);
+
+// Spacing scale — used by the space() function
+$space: (
+  xs: 4px,
+  sm: 8px,
+  md: 16px,
+  lg: 24px,
+  xl: 32px
+);

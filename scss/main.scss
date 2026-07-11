@@ -1,0 +1,9 @@
+// =====================================================
+// MAIN
+// Import order: variables → mixins → base → components
+// (general-purpose tools first, visual output last)
+// =====================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base';
+@use 'components';

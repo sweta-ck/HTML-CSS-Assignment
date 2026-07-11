@@ -1,0 +1,395 @@
+
+// COMPONENTS
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+
+
+// ---- Header ----
+.site-header {
+  background-color: $color-header;
+  padding: space(md) space(md);
+
+  &__inner {
+    max-width: $max-width;
+    margin: 0 auto;
+    @include flex(row, center, space-between, space(md));
+    flex-wrap: wrap;
+  }
+}
+
+.logo {
+  font-weight: 900;
+  font-size: rem(16px);
+  color: $color-accent;
+  border: 2px solid $color-accent;
+  border-radius: $radius-lg;
+  padding: space(xs) space(md);
+  white-space: nowrap;
+}
+
+
+.search-bar__btn,
+.cart-link,
+.account-menu,
+.btn-delete,
+.btn-pay {
+  i {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+}
+
+  .search-bar {
+  @include flex(row, stretch, flex-start);
+  flex: 0 1 700px;      
+  max-width: 580px;     
+
+  &__input {
+    flex: 1;
+    border: none;
+    border-radius: $radius-sm 0 0 $radius-sm;
+    padding: 0 space(md);
+    font-size: rem(14px);
+    background-color: $color-header-light;
+    color: $color-white;
+    height: 40px;
+
+    &::placeholder {
+      color: rgba($color-white, 0.75);
+    }
+
+    &:focus {
+      outline: none;
+      background-color: lighten($color-header-light, 6%);
+    }
+  }
+
+  &__btn {
+    width: 44px;
+    height: 40px;
+    background-color: $color-accent;
+    border: none;
+    border-radius: 0 $radius-sm $radius-sm 0;
+    color: $color-text;
+    cursor: pointer;
+    font-size: rem(16px);
+    @include flex(row, center, center);
+
+    &:hover {
+      background-color: darken($color-accent, 6%);
+    }
+  }
+}
+
+.header-actions {
+  @include flex(row, center, flex-end, space(lg));
+  color: $color-white;
+}
+
+.cart-link {
+  @include flex(row, center, center, space(xs));
+  position: relative;
+  font-weight: 500;
+  font-size: rem(14px);
+
+  i {
+    font-size: rem(17px);
+  }
+
+  &__badge {
+    position: absolute;
+    top: -10px;
+    right: -14px;
+    background-color: $color-badge-red;
+    color: $color-white;
+    font-size: rem(11px);
+    font-weight: 700;
+    border-radius: 999px;
+    min-width: 18px;
+    height: 18px;
+    @include flex(row, center, center);
+    padding: 0 4px;
+  }
+}
+
+.account-menu {
+  @include flex(row, center, center, space(xs));
+  background-color: rgba($color-white, 0.15);
+  border: none;
+  color: $color-white;
+  font-weight: 600;
+  font-size: rem(14px);
+  padding: space(xs) space(md);
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba($color-white, 0.25);
+  }
+
+  i:first-child {
+    font-size: rem(15px);
+  }
+
+  &__chevron {
+    margin-left: 2px;
+    font-size: rem(12px);
+  }
+}
+
+
+// ---- Page grid ----
+.page {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: space(lg) space(md) space(xl);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: space(lg);
+
+    @include respond-to(laptop) {
+      grid-template-columns: 2.5fr 1fr;
+      align-items: start;
+    }
+  }
+}
+
+
+// ---- Cart card ----
+.cart-card {
+  @include card;
+  padding: space(lg);
+
+  &__title {
+    font-size: rem(24px);
+    font-weight: 700;
+    margin: 0 0 space(md);
+    padding-bottom: space(md);
+    border-bottom: 1px solid $color-border;
+  }
+}
+
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  grid-template-areas:
+    "image details"
+    "price price";
+  gap: space(md);
+  padding: space(lg) 0;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  @include respond-to(tablet) {
+    grid-template-columns: 140px 1fr 220px;
+    grid-template-areas: "image details price";
+  }
+
+  &__image {
+    grid-area: image;
+    width: 100%;
+
+    img {
+      width: 100%;
+      border-radius: $radius-sm;
+    }
+  }
+
+  &__details {
+    grid-area: details;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: rem(16px);
+    font-weight: 600;
+    margin: 0 0 space(xs);
+  }
+
+  &__desc {
+    font-size: rem(13px);
+    color: $color-text-muted;
+    line-height: 1.5;
+    margin: 0 0 space(sm);
+  }
+
+  &__stock {
+    color: $color-green;
+    font-weight: 600;
+    font-size: rem(13px);
+    margin: 0 0 space(xs);
+  }
+
+  &__delivery {
+    font-size: rem(13px);
+    color: $color-text;
+    margin: 0 0 space(sm);
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  &__qty {
+    @include flex(row, center, flex-start, space(sm));
+    font-size: rem(13px);
+
+    select {
+      font-family: $font-family;
+      font-size: rem(13px);
+      padding: space(xs) space(sm);
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      background-color: $color-white;
+    }
+  }
+
+  &__price-col {
+    grid-area: price;
+    @include flex(column, flex-start, flex-start, space(sm));
+
+    @include respond-to(tablet) {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+
+  &__offer {
+    @include flex(row, center, flex-start, space(xs));
+  }
+
+  &__offer-link {
+    color: $color-primary;
+    font-size: rem(13px);
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__price {
+    margin: 0;
+  }
+
+  &__price-current {
+    display: block;
+    font-size: rem(18px);
+    font-weight: 700;
+  }
+
+  &__price-original {
+    display: block;
+    font-size: rem(13px);
+    color: $color-text-muted;
+    text-decoration: line-through;
+  }
+}
+
+.badge {
+  background-color: $color-header;
+  color: $color-white;
+  font-size: rem(12px);
+  font-weight: 700;
+  padding: 2px space(xs);
+  border-radius: 3px;
+}
+
+.btn-delete {
+  @include btn(outline);
+}
+
+// Slightly reduce heading sizes on the smallest screens
+// so long product names don't overflow.
+@each $name, $width in $breakpoints {
+  @if $name == mobile {
+    @media (max-width: $width) {
+      .cart-item__name {
+        font-size: rem(14px);
+      }
+      .cart-card__title {
+        font-size: rem(20px);
+      }
+    }
+  }
+}
+
+
+// ---- Summary card (Price Details) ----
+.summary-card {
+  @include card;
+  padding: space(lg);
+
+  @include respond-to(laptop) {
+    position: sticky;
+    top: space(lg);
+  }
+
+  &__title {
+    font-size: rem(18px);
+    font-weight: 700;
+    margin: 0 0 space(md);
+    padding-bottom: space(md);
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__row {
+    @include flex(row, center, space-between);
+    font-size: rem(14px);
+    margin-bottom: space(md);
+  }
+
+  &__address {
+    font-size: rem(13px);
+    line-height: 1.6;
+    color: $color-text;
+    margin: 0 0 space(xs);
+
+    b {
+      display: block;
+      margin-bottom: 2px;
+    }
+  }
+
+  &__change {
+    display: block;
+    width: 100%;
+    text-align: right;
+    color: $color-primary;
+    font-size: rem(13px);
+    font-weight: 600;
+    margin-bottom: space(md);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__emi {
+    text-align: center;
+    font-size: rem(13px);
+    color: $color-text-muted;
+    margin: space(md) 0 0;
+  }
+}
+
+.btn-pay {
+  @include btn(filled);
+  width: 100%;
+  padding: space(sm) space(md);
+  font-size: rem(15px);
+}

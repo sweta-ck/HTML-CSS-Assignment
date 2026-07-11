@@ -1,0 +1,18 @@
+// Functions
+
+@use 'variables' as *;
+
+@forward 'variables';
+
+@function space($key) {
+    @if map-has-key($map: space, $key:key ){
+        @return map-get($map: space, $key: key )
+        
+    }
+    @return 0;
+}
+
+// rem() converts a px value to rem, based on a 16px root
+@function rem($px, $base: 16px){
+    @return ($px / $base) * 1 rem;
+}
